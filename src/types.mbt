@@ -14,16 +14,18 @@
 
 ///|
 /// An XML element with tag name and attributes
+#derive(Eq)
 pub struct XmlElement {
   name : String
   attributes : Array[XmlAttribute]
-} derive(Eq)
+}
 
 ///|
+#derive(Debug)
 priv struct DebugXmlElement {
   name : String
   attributes : Array[(String, String)]
-} derive(Debug)
+}
 
 ///|
 /// Get an attribute value by name
@@ -38,6 +40,7 @@ pub fn XmlElement::get(self : XmlElement, attr_name : String) -> String? {
 
 ///|
 /// An XML event returned by the parser
+#derive(Debug, Eq)
 pub(all) enum EventKind {
   /// Start of an XML element: <tag attr="value">
   Start(XmlElement)
@@ -59,17 +62,18 @@ pub(all) enum EventKind {
   DocType(String)
   /// End of file
   Eof
-} derive(Debug, Eq)
+}
 
 ///|
 /// XML parsing error
+#derive(Debug, Eq)
 pub(all) suberror XmlErrorKind {
   UnexpectedEof
   InvalidSyntax(String)
   UnmatchedTag(expected~ : String, found~ : String)
   InvalidAttribute(String)
   InvalidEntity(String)
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for XmlElement with fn output(self, logger) {

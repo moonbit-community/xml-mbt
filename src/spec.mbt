@@ -28,45 +28,50 @@
 /// `offset` is a zero-indexed UTF-16 code-unit offset suitable for slicing the
 /// original MoonBit `String`; `line` and `column` are one-indexed and count
 /// Unicode characters.
+#derive(Debug, Eq)
 pub struct SourcePosition {
   offset : Int32
   line : Int32
   column : Int32
-} derive(Debug, Eq)
+}
 
 ///|
 /// A half-open range `[start, end)` in the original XML source.
+#derive(Debug, Eq)
 pub struct SourceSpan {
   start : SourcePosition
   end : SourcePosition
-} derive(Debug, Eq)
+}
 
 ///|
 /// A parsed attribute together with its authored source ranges.
 /// `value_span` excludes the surrounding quote characters.
 /// Defaulted attributes refer to their definitions in the internal DTD subset.
+#derive(Debug, Eq)
 pub struct XmlAttribute {
   name : String
   value : String
   span : SourceSpan
   name_span : SourceSpan
   value_span : SourceSpan
-} derive(Debug, Eq)
+}
 
 ///|
 /// An XML event together with its authored source range.
+#derive(Eq)
 pub struct Event {
   kind : EventKind
   span : SourceSpan
-} derive(Eq)
+}
 
 ///|
 /// An XML parsing error paired with its relevant authored source range.
 /// Syntax errors normally cover input consumed while detecting the failure;
 /// an unclosed-element error covers the unmatched opening tag.
+#derive(Debug, Eq)
 pub(all) suberror XmlError {
   At(error~ : XmlErrorKind, span~ : SourceSpan)
-} derive(Debug, Eq)
+}
 
 ///|
 /// A pull XML reader over a fully buffered document
@@ -148,45 +153,50 @@ pub fn Reader::read_events_until_eof(
 
 ///|
 /// An XML qualified name resolved against the namespace declarations in scope.
+#derive(Debug, Eq)
 pub struct XmlName {
   qualified_name : String
   prefix : String?
   local_name : String
   namespace_uri : String?
-} derive(Debug, Eq)
+}
 
 ///|
 /// A namespace declaration from an element start tag.
 /// `None` denotes the default namespace declaration.
+#derive(Debug, Eq)
 pub struct NamespaceDeclaration {
   prefix : String?
   namespace_uri : String
   span : SourceSpan
   name_span : SourceSpan
   value_span : SourceSpan
-} derive(Debug, Eq)
+}
 
 ///|
 /// An XML attribute with a namespace-resolved name.
+#derive(Debug, Eq)
 pub struct NamespaceAttribute {
   name : XmlName
   value : String
   span : SourceSpan
   name_span : SourceSpan
   value_span : SourceSpan
-} derive(Debug, Eq)
+}
 
 ///|
 /// An XML element with namespace-resolved element and attribute names.
 /// Namespace declarations are exposed separately and are not normal attributes.
+#derive(Debug, Eq)
 pub struct NamespaceElement {
   name : XmlName
   attributes : Array[NamespaceAttribute]
   namespace_declarations : Array[NamespaceDeclaration]
-} derive(Debug, Eq)
+}
 
 ///|
 /// The semantic kind of a namespace-aware XML event.
+#derive(Debug, Eq)
 pub(all) enum NamespaceEventKind {
   Start(NamespaceElement)
   End(XmlName)
@@ -198,14 +208,15 @@ pub(all) enum NamespaceEventKind {
   Decl(version~ : String, encoding~ : String?, standalone~ : String?)
   DocType(String)
   Eof
-} derive(Debug, Eq)
+}
 
 ///|
 /// A namespace-aware XML event with its authored source range.
+#derive(Debug, Eq)
 pub struct NamespaceEvent {
   kind : NamespaceEventKind
   span : SourceSpan
-} derive(Debug, Eq)
+}
 
 ///|
 /// A namespace-aware adapter over the raw XML `Reader` event stream.
@@ -267,12 +278,13 @@ pub fn NamespaceReader::read_events_until_eof(
 
 ///|
 /// An error raised when Writer would produce an invalid XML document.
+#derive(Debug, Eq)
 pub(all) suberror WriterError {
   InvalidName(String)
   InvalidContent(String)
   InvalidStructure(String)
   InvalidDeclaration(String)
-} derive(Debug, Eq)
+}
 
 ///|
 /// An XML writer for generating XML output

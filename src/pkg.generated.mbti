@@ -12,19 +12,21 @@ pub fn escape(String) -> String
 pub fn unescape(String) -> String raise XmlErrorKind
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror WriterError {
   InvalidName(String)
   InvalidContent(String)
   InvalidStructure(String)
   InvalidDeclaration(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn WriterError::equal(Self, Self) -> Bool
 pub fn WriterError::not_equal(Self, Self) -> Bool
 pub fn WriterError::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) suberror XmlError {
   At(error~ : XmlErrorKind, span~ : SourceSpan)
-} derive(Eq, @debug.Debug)
+}
 pub fn XmlError::equal(Self, Self) -> Bool
 pub fn XmlError::not_equal(Self, Self) -> Bool
 pub fn XmlError::output(Self, &Logger) -> Unit
@@ -32,13 +34,14 @@ pub fn XmlError::to_repr(Self) -> @debug.Repr
 pub fn XmlError::to_string(Self) -> String
 pub impl Show for XmlError
 
+#derive(Eq, @debug.Debug)
 pub(all) suberror XmlErrorKind {
   UnexpectedEof
   InvalidSyntax(String)
   UnmatchedTag(expected~ : String, found~ : String)
   InvalidAttribute(String)
   InvalidEntity(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn XmlErrorKind::equal(Self, Self) -> Bool
 pub fn XmlErrorKind::not_equal(Self, Self) -> Bool
 pub fn XmlErrorKind::output(Self, &Logger) -> Unit
@@ -47,10 +50,11 @@ pub fn XmlErrorKind::to_string(Self) -> String
 pub impl Show for XmlErrorKind
 
 // Types and methods
+#derive(Eq)
 pub struct Event {
   kind : EventKind
   span : SourceSpan
-} derive(Eq)
+}
 pub fn Event::equal(Self, Self) -> Bool
 pub fn Event::not_equal(Self, Self) -> Bool
 pub fn Event::output(Self, &Logger) -> Unit
@@ -59,6 +63,7 @@ pub fn Event::to_string(Self) -> String
 pub impl Show for Event
 pub impl @debug.Debug for Event
 
+#derive(Eq, @debug.Debug)
 pub(all) enum EventKind {
   Start(XmlElement)
   End(String)
@@ -70,7 +75,7 @@ pub(all) enum EventKind {
   Decl(version~ : String, encoding~ : String?, standalone~ : String?)
   DocType(String)
   Eof
-} derive(Eq, @debug.Debug)
+}
 pub fn EventKind::equal(Self, Self) -> Bool
 pub fn EventKind::not_equal(Self, Self) -> Bool
 pub fn EventKind::output(Self, &Logger) -> Unit
@@ -78,45 +83,50 @@ pub fn EventKind::to_repr(Self) -> @debug.Repr
 pub fn EventKind::to_string(Self) -> String
 pub impl Show for EventKind
 
+#derive(Eq, @debug.Debug)
 pub struct NamespaceAttribute {
   name : XmlName
   value : String
   span : SourceSpan
   name_span : SourceSpan
   value_span : SourceSpan
-} derive(Eq, @debug.Debug)
+}
 pub fn NamespaceAttribute::equal(Self, Self) -> Bool
 pub fn NamespaceAttribute::not_equal(Self, Self) -> Bool
 pub fn NamespaceAttribute::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct NamespaceDeclaration {
   prefix : String?
   namespace_uri : String
   span : SourceSpan
   name_span : SourceSpan
   value_span : SourceSpan
-} derive(Eq, @debug.Debug)
+}
 pub fn NamespaceDeclaration::equal(Self, Self) -> Bool
 pub fn NamespaceDeclaration::not_equal(Self, Self) -> Bool
 pub fn NamespaceDeclaration::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct NamespaceElement {
   name : XmlName
   attributes : Array[NamespaceAttribute]
   namespace_declarations : Array[NamespaceDeclaration]
-} derive(Eq, @debug.Debug)
+}
 pub fn NamespaceElement::equal(Self, Self) -> Bool
 pub fn NamespaceElement::not_equal(Self, Self) -> Bool
 pub fn NamespaceElement::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct NamespaceEvent {
   kind : NamespaceEventKind
   span : SourceSpan
-} derive(Eq, @debug.Debug)
+}
 pub fn NamespaceEvent::equal(Self, Self) -> Bool
 pub fn NamespaceEvent::not_equal(Self, Self) -> Bool
 pub fn NamespaceEvent::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum NamespaceEventKind {
   Start(NamespaceElement)
   End(XmlName)
@@ -128,7 +138,7 @@ pub(all) enum NamespaceEventKind {
   Decl(version~ : String, encoding~ : String?, standalone~ : String?)
   DocType(String)
   Eof
-} derive(Eq, @debug.Debug)
+}
 pub fn NamespaceEventKind::equal(Self, Self) -> Bool
 pub fn NamespaceEventKind::not_equal(Self, Self) -> Bool
 pub fn NamespaceEventKind::to_repr(Self) -> @debug.Repr
@@ -177,19 +187,21 @@ pub fn Reader::line(Self) -> Int32
 pub fn Reader::read_event(Self) -> Event raise XmlError
 pub fn Reader::read_events_until_eof(Self) -> Array[Event] raise XmlError
 
+#derive(Eq, @debug.Debug)
 pub struct SourcePosition {
   offset : Int32
   line : Int32
   column : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn SourcePosition::equal(Self, Self) -> Bool
 pub fn SourcePosition::not_equal(Self, Self) -> Bool
 pub fn SourcePosition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SourceSpan {
   start : SourcePosition
   end : SourcePosition
-} derive(Eq, @debug.Debug)
+}
 pub fn SourceSpan::equal(Self, Self) -> Bool
 pub fn SourceSpan::not_equal(Self, Self) -> Bool
 pub fn SourceSpan::to_repr(Self) -> @debug.Repr
@@ -211,21 +223,23 @@ pub fn Writer::text(Self, String) -> Unit raise WriterError
 pub fn Writer::to_string(Self) -> String raise WriterError
 pub fn Writer::write_event(Self, Event) -> Unit raise WriterError
 
+#derive(Eq, @debug.Debug)
 pub struct XmlAttribute {
   name : String
   value : String
   span : SourceSpan
   name_span : SourceSpan
   value_span : SourceSpan
-} derive(Eq, @debug.Debug)
+}
 pub fn XmlAttribute::equal(Self, Self) -> Bool
 pub fn XmlAttribute::not_equal(Self, Self) -> Bool
 pub fn XmlAttribute::to_repr(Self) -> @debug.Repr
 
+#derive(Eq)
 pub struct XmlElement {
   name : String
   attributes : Array[XmlAttribute]
-} derive(Eq)
+}
 pub fn XmlElement::equal(Self, Self) -> Bool
 pub fn XmlElement::get(Self, String) -> String?
 pub fn XmlElement::not_equal(Self, Self) -> Bool
@@ -235,12 +249,13 @@ pub fn XmlElement::to_string(Self) -> String
 pub impl Show for XmlElement
 pub impl @debug.Debug for XmlElement
 
+#derive(Eq, @debug.Debug)
 pub struct XmlName {
   qualified_name : String
   prefix : String?
   local_name : String
   namespace_uri : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn XmlName::equal(Self, Self) -> Bool
 pub fn XmlName::not_equal(Self, Self) -> Bool
 pub fn XmlName::to_repr(Self) -> @debug.Repr
