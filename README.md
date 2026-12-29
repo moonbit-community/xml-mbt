@@ -110,11 +110,11 @@ The [coverage ledger](scripts/w3c_coverage.json) accounts for all **2,585 catalo
 
 The test adapter implements the suite's [Second Canonical Form](https://dev.w3.org/2001/XML-Test-Suite/xmlconf/sun/cxml.html). It retains qualified names and namespace declarations, sorts attributes by Unicode code point, escapes data, expands empty elements and removes comments as required by that format. It does not verify raw lexical event boundaries or source spans; separate public-API regressions check those. The 13 official outputs containing NOTATION declarations cannot be reproduced by the current event API; their acceptance tests remain enabled and their output checks are explicitly recorded as unavailable. Accepted cases without a usable official output check acceptance only.
 
-Property tests run 1,280 generated cases with fixed seeds. Mutation fuzzing runs 3,000 mutated inputs through both readers, checking source ranges on accepted documents and errors and failing on panics. CI also runs 12 generator tests and checks reproducibility against the pinned W3C archive.
+Property tests run 1,280 generated cases with fixed seeds. Mutation fuzzing runs 3,000 mutated inputs through both readers, checking source ranges on accepted documents and errors and failing on panics. CI also runs 13 generator tests and checks reproducibility against the pinned W3C archive.
 
 ### Running Tests
 
-The generated MoonBit tests embed their fixtures and need no runtime file I/O or Python:
+The generated MoonBit tests embed their fixtures and need no runtime file I/O:
 
 ```bash
 moon test --target all --deny-warn
@@ -122,15 +122,14 @@ moon test --target all --deny-warn
 
 ### Regenerating Tests
 
-Python 3.12+, lxml and `moonfmt` are required. The generator verifies the downloaded archive's SHA-256 before reading the full catalog. Missing fixtures, missing outputs and duplicate IDs stop generation.
+MoonBit (`moon` and `moonfmt`) and `tar` are required. The generator verifies the downloaded archive's SHA-256 before reading the full catalog. Missing fixtures, missing outputs and duplicate IDs stop generation.
 
 ```bash
-python3 -m pip install -r scripts/requirements.txt
-python3 scripts/generate_conformance_tests.py --download
-python3 -m unittest discover -s scripts -p 'test_*.py'
+moon run scripts/generate_conformance_tests.mbtx -- --download
+moon test scripts/generate_conformance_tests.mbtx
 
 # Check that committed tests and coverage match the pinned source:
-python3 scripts/generate_conformance_tests.py --download --check
+moon run scripts/generate_conformance_tests.mbtx -- --download --check
 ```
 
 ### Scope Exclusions
